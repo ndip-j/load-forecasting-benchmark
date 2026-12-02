@@ -1,0 +1,25 @@
+Alignment checked: 23 prediction files, 4383 common test hours
+Summary:
+Model  RMSE_mean  RMSE_std  MAE_mean
+    E     3241.4     305.5    2459.2
+    F     3504.6     217.2    2713.3
+GRU_F     3122.3      28.9    2396.9
+  H24     3896.4     127.9    2938.5
+ H24W     3728.7     127.1    2851.1
+   HC     3596.0     346.1    2764.5
+Peak p95 selected:
+   Model   N  MAE_mean  RMSE_mean  Bias_kW_mean
+       E 146    3424.0     3802.9       -3184.2
+       F 146    2881.5     3524.3       -1971.0
+   GRU_F 146    2675.5     3145.9       -1927.2
+LightGBM 146    2534.0     2975.2       -1851.6
+Bootstrap exploratory:
+    A        B  A_minus_B_kW  CI_low_kW  CI_high_kW
+    E        F        -165.6     -257.0       -72.9
+  H24     H24W         136.7       48.4       251.7
+ H24W       HC         129.7       20.2       218.8
+   HC        F         104.1       35.8       200.3
+    F    GRU_F         272.9      228.6       320.9
+GRU_F LightGBM        -123.0     -197.5       -57.0
+    E LightGBM         -15.6     -118.3        76.0
+Outputs: 8
