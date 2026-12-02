@@ -1,0 +1,199 @@
+{
+  "split_file": "split_indices.npz",
+  "split_sha256": "d6f9651a07fcc68b058f1d12572e6dc07025835173ef052785ae28f957a76dca",
+  "dataset_path": "smartgrid_5yr_hourly_natural.csv",
+  "dataset_sha256": "3b159b6d13b5953835a87f932bc5242caec61cc235dfe40c2f6a725416a2a648",
+  "n_rows": 43848,
+  "first_eligible_target": 168,
+  "val_start_row": 30700,
+  "test_start_row": 39465,
+  "target_row_convention": "Predict load[i] from rows <=i-1",
+  "window": 24,
+  "seeds": [
+    42,
+    123,
+    456
+  ],
+  "max_epochs": 30,
+  "batch": 32,
+  "early_stopping_patience": 5,
+  "shuffle": true,
+  "configs": {
+    "E": {
+      "seq": [
+        "hour",
+        "weekday",
+        "is_weekend",
+        "month",
+        "season_dry",
+        "season_rainy",
+        "season_harmattan",
+        "temperature",
+        "is_rain_day",
+        "holiday_type_national",
+        "holiday_type_religious",
+        "is_lockdown"
+      ],
+      "ctx": []
+    },
+    "H24": {
+      "seq": [
+        "load_kw"
+      ],
+      "ctx": []
+    },
+    "H24W": {
+      "seq": [
+        "load_kw"
+      ],
+      "ctx": [
+        "lag_1h",
+        "lag_2h",
+        "lag_same_hour_1d",
+        "lag_same_hour_2d",
+        "lag_same_hour_1w",
+        "rollmean_24h",
+        "rollstd_24h",
+        "rollmean_168h"
+      ]
+    },
+    "HC": {
+      "seq": [
+        "load_kw",
+        "hour",
+        "weekday",
+        "is_weekend",
+        "month",
+        "season_dry",
+        "season_rainy",
+        "season_harmattan",
+        "holiday_type_national",
+        "holiday_type_religious"
+      ],
+      "ctx": [
+        "lag_1h",
+        "lag_2h",
+        "lag_same_hour_1d",
+        "lag_same_hour_2d",
+        "lag_same_hour_1w",
+        "rollmean_24h",
+        "rollstd_24h",
+        "rollmean_168h",
+        "target_hour",
+        "target_weekday",
+        "target_is_weekend",
+        "target_month",
+        "target_season_dry",
+        "target_season_rainy",
+        "target_season_harmattan",
+        "target_holiday_type_national",
+        "target_holiday_type_religious"
+      ]
+    },
+    "F": {
+      "seq": [
+        "load_kw",
+        "hour",
+        "weekday",
+        "is_weekend",
+        "month",
+        "season_dry",
+        "season_rainy",
+        "season_harmattan",
+        "temperature",
+        "is_rain_day",
+        "holiday_type_national",
+        "holiday_type_religious",
+        "is_lockdown"
+      ],
+      "ctx": [
+        "lag_1h",
+        "lag_2h",
+        "lag_same_hour_1d",
+        "lag_same_hour_2d",
+        "lag_same_hour_1w",
+        "rollmean_24h",
+        "rollstd_24h",
+        "rollmean_168h",
+        "target_hour",
+        "target_weekday",
+        "target_is_weekend",
+        "target_month",
+        "target_season_dry",
+        "target_season_rainy",
+        "target_season_harmattan",
+        "target_holiday_type_national",
+        "target_holiday_type_religious"
+      ]
+    },
+    "GRU_F": {
+      "seq": [
+        "load_kw",
+        "hour",
+        "weekday",
+        "is_weekend",
+        "month",
+        "season_dry",
+        "season_rainy",
+        "season_harmattan",
+        "temperature",
+        "is_rain_day",
+        "holiday_type_national",
+        "holiday_type_religious",
+        "is_lockdown"
+      ],
+      "ctx": [
+        "lag_1h",
+        "lag_2h",
+        "lag_same_hour_1d",
+        "lag_same_hour_2d",
+        "lag_same_hour_1w",
+        "rollmean_24h",
+        "rollstd_24h",
+        "rollmean_168h",
+        "target_hour",
+        "target_weekday",
+        "target_is_weekend",
+        "target_month",
+        "target_season_dry",
+        "target_season_rainy",
+        "target_season_harmattan",
+        "target_holiday_type_national",
+        "target_holiday_type_religious"
+      ]
+    }
+  },
+  "tabular_features": [
+    "lag_1h",
+    "lag_2h",
+    "lag_same_hour_1d",
+    "lag_same_hour_2d",
+    "lag_same_hour_1w",
+    "rollmean_24h",
+    "rollstd_24h",
+    "rollmean_168h",
+    "hour",
+    "weekday",
+    "is_weekend",
+    "month",
+    "season_dry",
+    "season_rainy",
+    "season_harmattan",
+    "holiday_type_national",
+    "holiday_type_religious",
+    "temp_mean24_observed",
+    "rain_freq24_observed",
+    "last_lockdown_observed"
+  ],
+  "python": "3.10.19",
+  "tensorflow": "2.15.0",
+  "pandas": "2.3.3",
+  "peak_threshold_definition": "training-target demand p90 and p95",
+  "ramp_threshold_definition": "training-target absolute one-hour ramp p90",
+  "limitations": [
+    "synthetic data; no real-grid validation",
+    "dataset weather/event generation needs verification",
+    "fixed validation split, not rolling-origin validation",
+    "single predetermined architecture per neural variant; not exhaustive tuning"
+  ]
+}
